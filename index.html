@@ -271,9 +271,10 @@ const S={
 
 /* spoken birthday wishes (voice, not singing) */
 const synth=window.speechSynthesis;let voice=null;
-function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));voice=vs.find(v=>/female|samantha|zira|aria|jenny|karen|moira|tessa|google uk english female|google us english/i.test(v.name))||vs[0]||null}
+const sweet=['ava (premium)','ava (enhanced)','samantha (enhanced)','aria online','jenny online','ana online','emma online','michelle online','google uk english female','ava','samantha','karen','tessa','moira','zira','female','google us english'];
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));voice=null;for(const k of sweet){voice=vs.find(v=>v.name.toLowerCase().includes(k));if(voice)break}voice=voice||vs[0]||null}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
-function speak(t,delay=0){if(muted||!synth)return;setTimeout(()=>{if(muted)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?.lang||'en-US';u.rate=.92;u.pitch=1.25;u.volume=1;synth.speak(u)}catch(e){}},delay)}
+function speak(t,delay=0){if(muted||!synth)return;setTimeout(()=>{if(muted)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?.lang||'en-US';u.rate=.82;u.pitch=1.45;u.volume=1;synth.speak(u)}catch(e){}},delay)}
 
 /* starry sky */
 const sky=$('sky'),sx=sky.getContext('2d');let stars=[];
@@ -293,7 +294,7 @@ function tick(){fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.y<inn
 const noLines=["Nope, you're ready.","Too slow!","That button is shy.","Just press the pink one.","You can't escape the surprise."];let nc=0;
 function flee(){const b=$('no');b.style.transform=`translate(${(Math.random()-.5)*220}px,${(Math.random()-.5)*120}px)`;say('m0',noLines[nc++%noLines.length])}
 $('no').addEventListener('pointerenter',()=>{S.boing();flee()});$('no').addEventListener('click',flee);
-$('go').addEventListener('click',()=>{S.party();speak(`Let the birthday surprise begin, ${C.her}!`,300);confetti(60);show(1)});
+$('go').addEventListener('click',()=>{S.party();speak('Hi, my baby! Let the birthday surprise begin.',300);confetti(60);show(1)});
 
 /* 1. riddle */
 $('riddle').textContent=C.riddle;
@@ -341,18 +342,18 @@ function buildCandles(){lit=CN;say('m5','');const xs=[90,120,150,180,210];
 $('cake').addEventListener('click',e=>{const f=e.target.closest('.flame');if(!f||f.classList.contains('out'))return;S.blow();f.classList.add('out');
   const x=+f.getAttribute('d').slice(1).split(' ')[0];const s=document.createElementNS('http://www.w3.org/2000/svg','circle');s.setAttribute('cx',x);s.setAttribute('cy',38);s.setAttribute('r',6);s.setAttribute('fill','#ffffff88');s.classList.add('smoke');s.style.transformBox='fill-box';$('candles').append(s);
   lit--;say('m5',lit?`${lit} to go...`:'Your wish is on its way!');
-  if(!lit){setTimeout(()=>S.tada(),500);speak(`Happy birthday, ${C.her}! I hope your wish comes true.`,1300);confetti(160);setTimeout(()=>show(6),2000)}});
+  if(!lit){setTimeout(()=>S.tada(),500);speak('Happy birthday, my baby! I hope your wish comes true.',1300);confetti(160);setTimeout(()=>show(6),2000)}});
 
 /* 6. gift */
 let opened=false;
-$('box').addEventListener('click',()=>{if(opened)return;opened=true;S.open();speak(`Happy birthday, ${C.full}! Happy birthday, my ${C.her}! I love you so much.`,700);$('box').classList.add('open');$('tapgift').textContent='Happy birthday!';confetti(220);
+$('box').addEventListener('click',()=>{if(opened)return;opened=true;S.open();speak(`Happy birthday, ${C.full}! Happy birthday, my baby! I love you so much.`,700);$('box').classList.add('open');$('tapgift').textContent='Happy birthday!';confetti(220);
   setTimeout(()=>{$('after').style.display='block';typeLetter()},900)});
 function typeLetter(){const txt=C.letter.replace('{her}',C.her);const el=$('typed');let i=0;
   const done=()=>{el.textContent=txt;const s=document.createElement('div');s.className='sign';s.textContent='— '+C.me;el.append(s)};
   if(reduce)return done();
   const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i%2&&txt[i-1]!==' '&&txt[i-1]!=='\n')S.key();if(i>=txt.length){clearInterval(t);done()}},28)}
 $('gift').textContent=C.gift;$('giftnote').textContent=C.giftnote;
-$('claim').addEventListener('click',()=>{S.tada();speak('Your gift is officially yours. Happy birthday, my love!',900);$('voucher').classList.add('on');$('claim').style.display='none';confetti(200);setTimeout(()=>$('voucher').scrollIntoView({behavior:'smooth',block:'center'}),200)});
+$('claim').addEventListener('click',()=>{S.tada();speak('This gift is all yours, my baby. Happy birthday!',900);$('voucher').classList.add('on');$('claim').style.display='none';confetti(200);setTimeout(()=>$('voucher').scrollIntoView({behavior:'smooth',block:'center'}),200)});
 }
 </script>
 </body>
